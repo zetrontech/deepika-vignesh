@@ -1,10 +1,10 @@
 import { media } from '../data'
 
 // NSR Family logo at the top of the cover, the opening video and the first page.
-// Same position in all three, so it stays still when the video hands over to the page.
-export default function FamilyLogo() {
+// On phones the position is the same in all three; on wide screens it glides into place once settled.
+export default function FamilyLogo({ settled = false }) {
   return (
-    <div className="family-logo">
+    <div className={'family-logo ' + (settled ? 'is-settled' : '')}>
       <img src={media.familyLogo} alt="NSR Family" width="984" height="476" />
     </div>
   )

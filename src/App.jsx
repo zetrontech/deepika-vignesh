@@ -224,7 +224,7 @@ export default function App() {
           style={{ y: reduce ? 0 : heroY }}
         />
         <div className="hero-scrim" />
-        <FamilyLogo />
+        <FamilyLogo settled={introDone} />
         <motion.div
           className="hero-copy"
           initial={{ opacity: 0, y: 24 }}

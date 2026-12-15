@@ -540,15 +540,17 @@ textarea.rsvp-input {
 }
 
 /* ---------- NSR Family logo (cover, video, first page) ---------- */
-/* Sits just above the hero text: hero padding 88px + hero-copy margin 15dvh + its 18px padding. */
+/* Phones: one spot for all three, in the middle of the open space under the arch. */
 .family-logo {
   --logo-w: clamp(112px, 34vw, 160px);
+  --logo-half: calc(var(--logo-w) * 0.242);
   position: absolute;
   z-index: 2;
-  left: 50%;
-  top: calc(74px + 15dvh - var(--logo-w) * 0.484);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  top: calc(29px + 13dvh - var(--logo-half));
   width: var(--logo-w);
-  transform: translateX(-50%);
   pointer-events: none;
 }
 .family-logo::before {
@@ -567,10 +569,33 @@ textarea.rsvp-input {
   /* Wide screens crop the video to its middle: stay above the bride's head, with a stronger glow over the temple. */
   .family-logo {
     --logo-w: 180px;
-    top: 36px;
+    top: max(16px, min(29px + 13dvh - var(--logo-half), 50dvh - 18.2vw - 99px));
+    transition: top 1s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .family-logo::before {
+  .welcome .family-logo::before {
     inset: -55% -40%;
     background: radial-gradient(closest-side, rgba(255, 246, 226, 0.96), rgba(255, 246, 226, 0.88) 55%, rgba(255, 246, 226, 0));
+  }
+  /* First page: glide to the middle of the space above the text. */
+  .family-logo.is-settled {
+    top: calc(58px + 9dvh - var(--logo-half));
+  }
+}
+
+/* The arch, temple and garlands are painted slightly right of centre. Widen the art a little and
+   shift it so its own middle line (51.7% / 51% across) lands on the screen's middle, under the logo. */
+.hero-art {
+  left: -3.77%;
+  width: 104%;
+  object-position: 51.7% top;
+}
+.welcome-video {
+  left: -2.53%;
+  width: 103%;
+  object-position: 51% center;
+}
+@media (min-width: 768px) {
+  .hero-art {
+    object-position: 51.7% 46%;
   }
 }
